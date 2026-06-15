@@ -1,0 +1,53 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+class Point {
+private:
+    double x;
+    double y;
+
+public:
+    Point(double x, double y) {
+        this->x = x;
+        this->y = y;
+    }
+
+    double operator-(const Point& other) {
+        return sqrt(pow(other.x - x, 2) +
+                    pow(other.y - y, 2));
+    }
+
+    bool operator==(const Point& other) {
+        return x == other.x && y == other.y;
+    }
+
+    bool operator!=(const Point& other) {
+        return !(*this == other);
+    }
+
+    Point operator/(const Point& other) {
+        return Point((x + other.x) / 2,
+                     (y + other.y) / 2);
+    }
+
+    friend ostream& operator<<(ostream& out,
+                               const Point& p);
+};
+
+ostream& operator<<(ostream& out, const Point& p) {
+    out << "(" << p.x << ", " << p.y << ")";
+    return out;
+}
+
+int main() {
+    Point p1(3.2, 9.8);
+    Point p2(5.5, -1.2);
+
+    cout << p1 - p2 << endl;
+    cout << (p1 == p2) << endl;
+    cout << (p1 != p2) << endl;
+    cout << p1 / p2 << endl;
+
+    return 0;
+}
